@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod # pod zamiast deploymentu
+metadata:
+  name: mysql-pod
+  namespace: backend
+  labels:
+    app: mysql # label aby serwis wiedzial co ma obslugiwac
+spec:
+  nodeSelector:
+    role: mysql # specyfikacja noda
+  containers:
+  - name: mysql
+    image: mysql
+    env:
+    - name: MYSQL_ROOT_PASSWORD # do bazy danych
+      value: rootpassword # jak wyzej
+    ports:
+    - containerPort: 3306
